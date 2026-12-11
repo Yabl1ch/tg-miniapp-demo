@@ -15,6 +15,7 @@ export interface ProjectType {
   basePrice: number;
   baseDays: number;
   icon: 'bot' | 'app' | 'discord' | 'terminal' | 'monitor';
+  kworkUrl: string;
 }
 
 export interface ProjectModule {
@@ -63,6 +64,7 @@ export const STUDIO_LINKS = {
   kwork: 'https://kwork.ru/user/yabl1ch',
   portfolioSite: 'https://yabl1ch.github.io/Yabl1ch/',
   telegramChannel: 'https://t.me/yabl1ch_works',
+  telegramDirectHandle: 'Yabl1ch',
 } as const;
 
 export const PROJECT_TYPES: ProjectType[] = [
@@ -74,6 +76,8 @@ export const PROJECT_TYPES: ProjectType[] = [
     basePrice: 1500,
     baseDays: 3,
     icon: 'bot',
+    kworkUrl:
+      'https://kwork.ru/script-programming/55769899/sdelayu-telegram-bota-pod-klyuch-dlya-zayavok-prodazh-i-zadach',
   },
   {
     id: 'tg-miniapp',
@@ -83,6 +87,8 @@ export const PROJECT_TYPES: ProjectType[] = [
     basePrice: 2500,
     baseDays: 4,
     icon: 'app',
+    kworkUrl:
+      'https://kwork.ru/script-programming/55770275/sdelayu-telegram-mini-app-pod-klyuch-katalog-zapis-bot',
   },
   {
     id: 'discord-bot',
@@ -92,6 +98,8 @@ export const PROJECT_TYPES: ProjectType[] = [
     basePrice: 1000,
     baseDays: 2,
     icon: 'discord',
+    kworkUrl:
+      'https://kwork.ru/script-programming/55769960/sdelayu-discord-bota-dlya-servera-moderatsiya-roli-tikety',
   },
   {
     id: 'script',
@@ -101,6 +109,8 @@ export const PROJECT_TYPES: ProjectType[] = [
     basePrice: 1000,
     baseDays: 2,
     icon: 'terminal',
+    kworkUrl:
+      'https://kwork.ru/script-programming/55770038/napishu-skript-avtomatizatsii-dlya-rutinnykh-zadach-i-dannykh',
   },
   {
     id: 'windows-app',
@@ -110,6 +120,8 @@ export const PROJECT_TYPES: ProjectType[] = [
     basePrice: 1500,
     baseDays: 3,
     icon: 'monitor',
+    kworkUrl:
+      'https://kwork.ru/software/55770426/sdelayu-programmu-ili-utilitu-dlya-windows-pod-vashi-zadachi',
   },
 ];
 
@@ -332,4 +344,42 @@ export function formatDays(days: number): string {
 export function formatDaysShort(days: number): string {
   const rounded = Math.max(1, Math.round(days));
   return `${rounded} дн.`;
+}
+
+export function buildCalculatorShareText(params: {
+  projectType: string;
+  modules: string[];
+  urgency: string;
+  totalPrice: number;
+  days: number;
+  note?: string;
+}): string {
+  const modulesLine =
+    params.modules.length > 0 ? params.modules.join(', ') : 'Базовая комплектация';
+  const lines = [
+    'Привет, Максим! Сделал расчёт в Mini App:',
+    `Проект: ${params.projectType}`,
+    `Модули: ${modulesLine}`,
+    `Темп: ${params.urgency}`,
+    `Ориентир: ${formatRubles(params.totalPrice)}, срок около ${formatDays(params.days)}`,
+  ];
+  if (params.note) {
+    lines.push(`Комментарий: ${params.note}`);
+  }
+  return lines.join('\n');
+}
+
+export function buildOrderShareText(params: {
+  items: { title: string; qty: number; price: number }[];
+  totalPrice: number;
+  days: number;
+}): string {
+  const lines = [
+    'Привет, Максим! Собрал заказ в каталоге Mini App:',
+    ...params.items.map(
+      (item) => `- ${item.title} x ${item.qty} (${formatRubles(item.price * item.qty)})`
+    ),
+    `Итого: ${formatRubles(params.totalPrice)}, срок около ${formatDays(params.days)}`,
+  ];
+  return lines.join('\n');
 }

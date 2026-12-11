@@ -1,3 +1,5 @@
+import { STUDIO_LINKS } from '../data/studioData';
+
 export interface TelegramUser {
   id: number;
   first_name: string;
@@ -17,6 +19,7 @@ export interface TelegramWebApp {
   initDataUnsafe?: {
     user?: TelegramUser;
     query_id?: string;
+    chat_type?: string;
   };
   version: string;
   platform: string;
@@ -42,7 +45,7 @@ declare global {
 
 export interface TelegramEnvironment {
   isTelegram: boolean;
-  canSendData: boolean;
+  canSendViaBot: boolean;
   userName: string | null;
   platform: string;
 }
@@ -59,7 +62,7 @@ export function initTelegramWebApp(): TelegramEnvironment {
   if (!tg) {
     return {
       isTelegram: false,
-      canSendData: false,
+      canSendViaBot: false,
       userName: null,
       platform: 'browser',
     };
@@ -68,6 +71,14 @@ export function initTelegramWebApp(): TelegramEnvironment {
   const hasInitData = Boolean(tg.initData && tg.initData.length > 0);
   const user = tg.initDataUnsafe?.user;
   const userName = user?.first_name ?? user?.username ?? null;
+
+  // Telegram.WebApp.sendData() works ONLY when launched from a ReplyKeyboardMarkup button
+  // (in that launch mode query_id is absent, unlike MenuButton / InlineButton launches).
+  const canSendViaBot =
+    hasInitData &&
+    !tg.initDataUnsafe?.query_id &&
+    !tg.initDataUnsafe?.chat_type &&
+    typeof tg.sendData === 'function';
 
   try {
     tg.ready();
@@ -84,7 +95,7 @@ export function initTelegramWebApp(): TelegramEnvironment {
 
   return {
     isTelegram: hasInitData,
-    canSendData: hasInitData && typeof tg.sendData === 'function',
+    canSendViaBot,
     userName,
     platform: tg.platform || 'unknown',
   };
@@ -125,7 +136,6 @@ export function sendPayloadToBot(payload: Record<string, unknown>): {
   errorMessage?: string;
 } {
   const tg = getTelegramWebApp();
-  hapticNotification('success');
 
   if (!tg || !tg.initData || typeof tg.sendData !== 'function') {
     return { sentToTelegram: false };
@@ -133,6 +143,7 @@ export function sendPayloadToBot(payload: Record<string, unknown>): {
 
   try {
     const serialized = JSON.stringify(payload);
+    hapticNotification('success');
     tg.sendData(serialized);
     return { sentToTelegram: true };
   } catch (error) {
@@ -140,6 +151,25 @@ export function sendPayloadToBot(payload: Record<string, unknown>): {
     console.error('[TelegramWebApp] Failed to call sendData:', error);
     return { sentToTelegram: false, errorMessage: message };
   }
+}
+
+export function openTelegramDirectMessage(messageText: string): void {
+  const url = `https://t.me/${STUDIO_LINKS.telegramDirectHandle}?text=${encodeURIComponent(
+    messageText
+  )}`;
+  const tg = getTelegramWebApp();
+  hapticNotification('success');
+
+  if (tg && tg.initData && typeof tg.openTelegramLink === 'function') {
+    try {
+      tg.openTelegramLink(url);
+      return;
+    } catch (error) {
+      console.error('[TelegramWebApp] Failed to call openTelegramLink:', error);
+    }
+  }
+
+  window.open(url, '_blank', 'noopener,noreferrer');
 }
 
 export function openExternalUrl(url: string): void {
@@ -162,4 +192,31 @@ export function openExternalUrl(url: string): void {
   }
 
   window.open(url, '_blank', 'noopener,noreferrer');
+}
+
+export async function copyTextToClipboard(text: string): Promise<boolean> {
+  if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch (error) {
+      console.error('[Clipboard] navigator.clipboard.writeText failed, falling back:', error);
+    }
+  }
+
+  try {
+    const textarea = document.createElement('textarea');
+    textarea.value = text;
+    textarea.setAttribute('readonly', '');
+    textarea.style.position = 'fixed';
+    textarea.style.opacity = '0';
+    document.body.appendChild(textarea);
+    textarea.select();
+    const ok = document.execCommand('copy');
+    document.body.removeChild(textarea);
+    return ok;
+  } catch (error) {
+    console.error('[Clipboard] Fallback copy failed:', error);
+    return false;
+  }
 }

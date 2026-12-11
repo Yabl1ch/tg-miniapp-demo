@@ -184,7 +184,7 @@ export function CartSheet({
                   className="w-full primary-cta rounded-[16px] py-3.5 px-4 flex items-center justify-center gap-2 text-[14px] font-bold cursor-pointer"
                 >
                   <Send className="w-4 h-4" aria-hidden="true" />
-                  <span>Оформить демо-заказ</span>
+                  <span>Оформить заказ</span>
                 </motion.button>
               </div>
             )}

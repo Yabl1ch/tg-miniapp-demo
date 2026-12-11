@@ -20,7 +20,10 @@ import {
   PORTFOLIO_PROJECTS,
   PROJECT_MODULES,
   PROJECT_TYPES,
+  STUDIO_LINKS,
   URGENCY_OPTIONS,
+  buildCalculatorShareText,
+  buildOrderShareText,
   formatDaysShort,
   formatRubles,
   type ProjectTypeId,
@@ -31,7 +34,6 @@ import {
   hapticImpact,
   hapticSelection,
   initTelegramWebApp,
-  sendPayloadToBot,
   type TelegramEnvironment,
 } from './utils/telegram';
 
@@ -44,7 +46,7 @@ const NAV_ITEMS: { id: TabId; label: string }[] = [
 export function App() {
   const [tgEnv, setTgEnv] = useState<TelegramEnvironment>({
     isTelegram: false,
-    canSendData: false,
+    canSendViaBot: false,
     userName: null,
     platform: 'browser',
   });
@@ -179,12 +181,14 @@ export function App() {
     hapticImpact('medium');
     const { typeObj, moduleObjs, urgencyObj, totalPrice, totalDays } = builderEstimate;
     const trimmedNote = comment.trim();
+    const moduleNames = moduleObjs.map((m) => m.title);
 
-    const payload = {
+    const rawPayload = {
       source: 'yabl1ch_miniapp_demo',
       type: 'calculator',
+      project_type_id: typeObj.id,
       project_type: typeObj.title,
-      modules: moduleObjs.map((m) => m.title),
+      modules: moduleNames,
       urgency: urgencyObj.title,
       total_price: totalPrice,
       days: totalDays,
@@ -192,13 +196,18 @@ export function App() {
       created_at: new Date().toISOString(),
     };
 
-    const result = sendPayloadToBot(payload);
+    const shareText = buildCalculatorShareText({
+      projectType: typeObj.title,
+      modules: moduleNames,
+      urgency: urgencyObj.title,
+      totalPrice,
+      days: totalDays,
+      note: trimmedNote || undefined,
+    });
 
     const lines: string[] = [
       `Проект: ${typeObj.title}`,
-      `Модули: ${
-        moduleObjs.length > 0 ? moduleObjs.map((m) => m.title).join(', ') : 'Базовая комплектация'
-      }`,
+      `Модули: ${moduleNames.length > 0 ? moduleNames.join(', ') : 'Базовая комплектация'}`,
       `Темп: ${urgencyObj.title}`,
     ];
 
@@ -209,7 +218,9 @@ export function App() {
       totalPrice,
       days: totalDays,
       note: trimmedNote || undefined,
-      sentToTelegram: result.sentToTelegram,
+      shareText,
+      kworkUrl: typeObj.kworkUrl,
+      rawPayload,
     });
   };
 
@@ -230,7 +241,7 @@ export function App() {
       )
     );
 
-    const payload = {
+    const rawPayload = {
       source: 'yabl1ch_miniapp_demo',
       type: 'order',
       items,
@@ -239,17 +250,23 @@ export function App() {
       created_at: new Date().toISOString(),
     };
 
-    const result = sendPayloadToBot(payload);
+    const shareText = buildOrderShareText({
+      items,
+      totalPrice,
+      days: maxDays,
+    });
+
     setCartOpen(false);
-    setCart({});
 
     setSubmission({
       kind: 'order',
-      title: 'Демо-заказ из каталога',
+      title: 'Заказ из каталога',
       lines: items.map((item) => `${item.title} × ${item.qty} (${formatRubles(item.price * item.qty)})`),
       totalPrice,
       days: maxDays,
-      sentToTelegram: result.sentToTelegram,
+      shareText,
+      kworkUrl: STUDIO_LINKS.kwork,
+      rawPayload,
     });
   };
 
@@ -456,7 +473,16 @@ export function App() {
         onCheckout={handleCheckoutCart}
       />
 
-      <SuccessModal summary={submission} onClose={() => setSubmission(null)} />
+      <SuccessModal
+        summary={submission}
+        canSendViaBot={tgEnv.canSendViaBot}
+        onClose={() => setSubmission(null)}
+        onOrderDispatched={() => {
+          if (submission?.kind === 'order') {
+            setCart({});
+          }
+        }}
+      />
     </div>
   );
 }

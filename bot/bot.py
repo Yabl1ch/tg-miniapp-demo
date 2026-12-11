@@ -1,4 +1,4 @@
-"""Telegram-бот для интерактивного демо Mini App студии Yabl1ch Studio."""
+"""Telegram-бот для интерактивного Mini App студии Yabl1ch Studio."""
 
 from __future__ import annotations
 
@@ -22,14 +22,26 @@ from aiogram.types import (
     MenuButtonWebApp,
     Message,
     ReplyKeyboardMarkup,
+    User,
     WebAppInfo,
 )
 from dotenv import load_dotenv
 
 DEFAULT_WEBAPP_URL = "https://yabl1ch.github.io/tg-miniapp-demo/"
-KWORK_URL = "https://kwork.ru/user/yabl1ch"
+KWORK_PROFILE_URL = "https://kwork.ru/user/yabl1ch"
 CHANNEL_URL = "https://t.me/yabl1ch_works"
 PORTFOLIO_URL = "https://yabl1ch.github.io/Yabl1ch/"
+DIRECT_TELEGRAM_URL = "https://t.me/Yabl1ch"
+
+KWORK_URL_BY_PROJECT_ID: dict[str, str] = {
+    "tg-bot": "https://kwork.ru/script-programming/55769899/sdelayu-telegram-bota-pod-klyuch-dlya-zayavok-prodazh-i-zadach",
+    "tg-miniapp": "https://kwork.ru/script-programming/55770275/sdelayu-telegram-mini-app-pod-klyuch-katalog-zapis-bot",
+    "mini-app": "https://kwork.ru/script-programming/55770275/sdelayu-telegram-mini-app-pod-klyuch-katalog-zapis-bot",
+    "discord-bot": "https://kwork.ru/script-programming/55769960/sdelayu-discord-bota-dlya-servera-moderatsiya-roli-tikety",
+    "script": "https://kwork.ru/script-programming/55770038/napishu-skript-avtomatizatsii-dlya-rutinnykh-zadach-i-dannykh",
+    "windows-app": "https://kwork.ru/software/55770426/sdelayu-programmu-ili-utilitu-dlya-windows-pod-vashi-zadachi",
+    "windows": "https://kwork.ru/software/55770426/sdelayu-programmu-ili-utilitu-dlya-windows-pod-vashi-zadachi",
+}
 
 logging.basicConfig(
     level=logging.INFO,
@@ -42,7 +54,7 @@ router = Router(name="main")
 
 
 def load_config() -> tuple[str, str, int | None]:
-    """Загружает конфигурацию из .env и переменных окружения."""
+    """Загружает BOT_TOKEN, WEBAPP_URL и ADMIN_CHAT_ID строго из .env и окружения."""
     load_dotenv()
 
     bot_token = os.getenv("BOT_TOKEN", "").strip()
@@ -60,16 +72,41 @@ def load_config() -> tuple[str, str, int | None]:
             admin_chat_id = int(raw_admin_id)
         except ValueError as exc:
             logger.warning(
-                "ADMIN_CHAT_ID='%s' не является целым числом, пересылка отключена: %s",
+                "ADMIN_CHAT_ID='%s' не является целым числом, уведомления админу отключены: %s",
                 raw_admin_id,
                 exc,
             )
+    else:
+        logger.warning(
+            "ADMIN_CHAT_ID не задан в .env — уведомления администратору отправляться не будут."
+        )
 
     return bot_token, webapp_url, admin_chat_id
 
 
+def resolve_kwork_url(payload: dict[str, Any]) -> str:
+    """Подбирает точную ссылку на кворк Kwork по типу проекта из Mini App."""
+    project_type_id = str(payload.get("project_type_id", "")).strip().lower()
+    if project_type_id in KWORK_URL_BY_PROJECT_ID:
+        return KWORK_URL_BY_PROJECT_ID[project_type_id]
+
+    project_type_name = str(payload.get("project_type", "")).strip().lower()
+    if "mini app" in project_type_name:
+        return KWORK_URL_BY_PROJECT_ID["tg-miniapp"]
+    if "telegram" in project_type_name:
+        return KWORK_URL_BY_PROJECT_ID["tg-bot"]
+    if "discord" in project_type_name:
+        return KWORK_URL_BY_PROJECT_ID["discord-bot"]
+    if "скрипт" in project_type_name:
+        return KWORK_URL_BY_PROJECT_ID["script"]
+    if "windows" in project_type_name or "программа" in project_type_name:
+        return KWORK_URL_BY_PROJECT_ID["windows-app"]
+
+    return KWORK_PROFILE_URL
+
+
 def build_webapp_reply_keyboard(webapp_url: str) -> ReplyKeyboardMarkup:
-    """Клавиатура с кнопкой WebApp (именно ReplyKeyboard позволяет вызывать sendData)."""
+    """Клавиатура с кнопкой WebApp (ReplyKeyboardButton поддерживает sendData)."""
     return ReplyKeyboardMarkup(
         keyboard=[
             [
@@ -84,16 +121,48 @@ def build_webapp_reply_keyboard(webapp_url: str) -> ReplyKeyboardMarkup:
     )
 
 
-def build_links_inline_keyboard() -> InlineKeyboardMarkup:
-    """Инлайн-кнопки со ссылками на канал работ и профиль Kwork."""
+def build_links_inline_keyboard(kwork_url: str = KWORK_PROFILE_URL) -> InlineKeyboardMarkup:
+    """Инлайн-кнопки со ссылками на конкретный кворк Kwork, личку и канал работ."""
     return InlineKeyboardMarkup(
         inline_keyboard=[
             [
+                InlineKeyboardButton(
+                    text="Оформить на Kwork (безопасная сделка)",
+                    url=kwork_url,
+                )
+            ],
+            [
+                InlineKeyboardButton(text="Написать Максиму", url=DIRECT_TELEGRAM_URL),
                 InlineKeyboardButton(text="Канал с работами", url=CHANNEL_URL),
-                InlineKeyboardButton(text="Заказать на Kwork", url=KWORK_URL),
-            ]
+            ],
         ]
     )
+
+
+def build_admin_inline_keyboard(user: User | None, kwork_url: str) -> InlineKeyboardMarkup:
+    """Кнопки в уведомлении админу для быстрого перехода в чат с заказчиком."""
+    rows: list[list[InlineKeyboardButton]] = []
+    if user:
+        if user.username:
+            rows.append(
+                [
+                    InlineKeyboardButton(
+                        text=f"Написать @{user.username}",
+                        url=f"https://t.me/{user.username}",
+                    )
+                ]
+            )
+        else:
+            rows.append(
+                [
+                    InlineKeyboardButton(
+                        text="Открыть профиль заказчика",
+                        url=f"tg://user?id={user.id}",
+                    )
+                ]
+            )
+    rows.append([InlineKeyboardButton(text="Кворк по этой услуге", url=kwork_url)])
+    return InlineKeyboardMarkup(inline_keyboard=rows)
 
 
 def format_rubles(value: Any) -> str:
@@ -121,15 +190,15 @@ def format_days(value: Any) -> str:
     return f"{days} дней"
 
 
-def format_webapp_payload(payload: dict[str, Any]) -> str:
-    """Собирает аккуратную HTML-карточку расчёта или демо-заказа из Mini App."""
+def format_order_details(payload: dict[str, Any]) -> str:
+    """Собирает чистый HTML-блок с деталями расчёта или заказа из корзины."""
     kind = str(payload.get("type", "calculator"))
     total_price = format_rubles(payload.get("total_price"))
     days_text = format_days(payload.get("days"))
 
     if kind == "order":
         raw_items = payload.get("items")
-        lines = ["<b>Получен демо-заказ из каталога</b>\n"]
+        lines = ["<b>Состав заказа из каталога:</b>"]
         if isinstance(raw_items, list) and raw_items:
             for item in raw_items:
                 if not isinstance(item, dict):
@@ -143,11 +212,6 @@ def format_webapp_payload(payload: dict[str, Any]) -> str:
 
         lines.append(f"\n<b>Итоговая оценка:</b> <code>{total_price}</code>")
         lines.append(f"<b>Ориентировочный срок:</b> <code>{days_text}</code>")
-        lines.append(
-            "\nТак же работает приём заказов в реальном Telegram Mini App: "
-            "клиент собирает корзину и сразу отправляет готовый состав в бот. "
-            "Если нужен такой инструмент под ваш проект, напишите на Kwork — обсудим детали."
-        )
         return "\n".join(lines)
 
     project_type = html.escape(str(payload.get("project_type", "Не указан")))
@@ -161,7 +225,6 @@ def format_webapp_payload(payload: dict[str, Any]) -> str:
     note = str(payload.get("note", "")).strip()
 
     lines = [
-        "<b>Получен расчёт из конструктора Mini App</b>\n",
         f"<b>Тип проекта:</b> {project_type}",
         f"<b>Модули:</b> {modules_text}",
         f"<b>Темп работы:</b> {urgency}",
@@ -170,12 +233,52 @@ def format_webapp_payload(payload: dict[str, Any]) -> str:
     ]
     if note:
         lines.append(f"<b>Комментарий:</b> {html.escape(note)}")
-
-    lines.append(
-        "\nЕсли хотите собрать такой бот, Mini App или скрипт под свои задачи, "
-        "можно сразу написать мне на Kwork — зафиксируем детали и сроки перед стартом."
-    )
     return "\n".join(lines)
+
+
+def format_customer_reply(payload: dict[str, Any]) -> str:
+    """Сообщение-подтверждение клиенту после отправки данных из Mini App."""
+    kind = str(payload.get("type", "calculator"))
+    heading = (
+        "<b>Заказ из каталога принят</b>"
+        if kind == "order"
+        else "<b>Заявка с расчётом принята</b>"
+    )
+    details = format_order_details(payload)
+    return (
+        f"{heading}\n\n"
+        f"{details}\n\n"
+        "Заявка передана Максиму — отвечу в ближайшее время. "
+        "Если удобнее оформить заказ сразу через безопасную сделку, нажмите кнопку Kwork ниже."
+    )
+
+
+def format_admin_notification(payload: dict[str, Any], user: User | None) -> str:
+    """Уведомление Максиму (ADMIN_CHAT_ID) с контактами заказчика и полным составом заявки."""
+    if user:
+        full_name = html.escape(user.full_name or "Без имени")
+        if user.username:
+            contact_line = f"{full_name} (@{html.escape(user.username)})"
+        else:
+            contact_line = f'<a href="tg://user?id={user.id}">{full_name}</a> (без username)'
+        user_id_line = f"<code>{user.id}</code>"
+    else:
+        contact_line = "Неизвестный пользователь"
+        user_id_line = "<code>unknown</code>"
+
+    kind = str(payload.get("type", "calculator"))
+    heading = (
+        "<b>Новая заявка из каталога Mini App</b>"
+        if kind == "order"
+        else "<b>Новый расчёт из конструктора Mini App</b>"
+    )
+    details = format_order_details(payload)
+    return (
+        f"{heading}\n\n"
+        f"<b>Заказчик:</b> {contact_line}\n"
+        f"<b>Telegram ID:</b> {user_id_line}\n\n"
+        f"{details}"
+    )
 
 
 @router.message(CommandStart())
@@ -190,11 +293,10 @@ async def handle_start(message: Message, webapp_url: str) -> None:
 
     greeting = (
         f"<b>Привет, {first_name}!</b>\n\n"
-        "Это живой демо-бот от Максима (Yabl1ch). Внутри встроен интерактивный "
-        "<b>Telegram Mini App</b> — в нём можно собрать расчёт бота или приложения, "
-        "покликать демо-каталог с корзиной и посмотреть примеры готовых работ.\n\n"
-        "Нажмите кнопку <b>«Открыть интерактивный Mini App»</b> внизу экрана. "
-        "Когда отправите расчёт или тестовый заказ, бот сразу пришлёт аккуратную сводку сюда в чат."
+        "Это бот студии Максима (Yabl1ch). Внутри встроен интерактивный "
+        "<b>Telegram Mini App</b> — там можно прикинуть стоимость бота или приложения, "
+        "посмотреть каталог, примеры работ и сразу отправить заявку.\n\n"
+        "Нажмите кнопку <b>«Открыть интерактивный Mini App»</b> внизу экрана."
     )
 
     await message.answer(
@@ -203,7 +305,7 @@ async def handle_start(message: Message, webapp_url: str) -> None:
     )
 
     links_note = (
-        f"Полезные ссылки: <a href=\"{PORTFOLIO_URL}\">сайт-визитка с работами</a>, "
+        f'Полезные ссылки: <a href="{PORTFOLIO_URL}">сайт-визитка с работами</a>, '
         "канал с примерами и профиль на Kwork."
     )
     await message.answer(
@@ -219,15 +321,16 @@ async def handle_webapp_data(
     bot: Bot,
     admin_chat_id: int | None,
 ) -> None:
-    """Принимает JSON из Telegram.WebApp.sendData() и отвечает сводкой."""
+    """Принимает JSON из Telegram.WebApp.sendData(), отвечает заказчику и уведомляет админа."""
     if not message.web_app_data:
         return
 
     raw_data = message.web_app_data.data
     user = message.from_user
     logger.info(
-        "Получены web_app_data от user_id=%s (%d байт)",
+        "Получены web_app_data от user_id=%s username=%s (%d байт)",
         user.id if user else "unknown",
+        user.username if user else "unknown",
         len(raw_data.encode("utf-8")),
     )
 
@@ -242,28 +345,31 @@ async def handle_webapp_data(
         )
         return
 
-    response_text = format_webapp_payload(payload)
+    kwork_url = resolve_kwork_url(payload)
+
+    # 1. Ответ заказчику с прямой кнопкой на нужный кворк Kwork
+    customer_text = format_customer_reply(payload)
     await message.answer(
-        text=response_text,
-        reply_markup=build_links_inline_keyboard(),
+        text=customer_text,
+        reply_markup=build_links_inline_keyboard(kwork_url),
         disable_web_page_preview=True,
     )
 
-    if admin_chat_id and (not user or user.id != admin_chat_id):
-        username_part = f"@{user.username}" if user and user.username else "без username"
-        user_id_part = str(user.id) if user else "unknown"
-        admin_header = (
-            f"<b>Новая тестовая заявка из демо-бота</b>\n"
-            f"От: <code>{user_id_part}</code> ({html.escape(username_part)})\n\n"
-        )
+    # 2. Реальное уведомление Максиму (ADMIN_CHAT_ID) с контактом заказчика и деталями
+    if admin_chat_id:
+        admin_text = format_admin_notification(payload, user)
         try:
             await bot.send_message(
                 chat_id=admin_chat_id,
-                text=admin_header + response_text,
+                text=admin_text,
+                reply_markup=build_admin_inline_keyboard(user, kwork_url),
                 disable_web_page_preview=True,
             )
+            logger.info("Уведомление о заявке успешно отправлено админу chat_id=%s", admin_chat_id)
         except TelegramAPIError as exc:
-            logger.error("Не удалось переслать заявку админу %s: %s", admin_chat_id, exc)
+            logger.error("Не удалось отправить заявку админу chat_id=%s: %s", admin_chat_id, exc)
+    else:
+        logger.warning("ADMIN_CHAT_ID не задан — заявка не переслана админу.")
 
 
 async def on_startup(bot: Bot, webapp_url: str) -> None:
@@ -294,7 +400,11 @@ async def main() -> None:
     dp["admin_chat_id"] = admin_chat_id
     dp.startup.register(on_startup)
 
-    logger.info("Запуск Yabl1ch Studio Demo Bot (WEBAPP_URL=%s)...", webapp_url)
+    logger.info(
+        "Запуск Yabl1ch Studio Bot (WEBAPP_URL=%s, ADMIN_CHAT_ID=%s)...",
+        webapp_url,
+        admin_chat_id if admin_chat_id is not None else "NOT_SET",
+    )
     try:
         await dp.start_polling(bot, allowed_updates=dp.resolve_used_update_types())
     finally:
