@@ -1,0 +1,173 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", "Manrope", system-ui, -apple-system, sans-serif;
+  --font-sans: "Manrope", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --bg-canvas: #090c12;
+  --bg-elevated: rgba(17, 23, 34, 0.74);
+  --bg-elevated-strong: rgba(15, 21, 32, 0.9);
+  --border-subtle: rgba(255, 255, 255, 0.085);
+  --border-active: rgba(56, 189, 248, 0.45);
+  --accent-cyan: #38bdf8;
+  --accent-blue: #0ea5e9;
+  --accent-emerald: #34d399;
+  --target-size: 36px;
+}
+
+@media (pointer: coarse) {
+  :root {
+    --target-size: 44px;
+  }
+}
+
+html {
+  background-color: var(--bg-canvas);
+  color: #f1f5f9;
+  font-family: var(--font-sans);
+  scroll-padding-bottom: calc(10.5rem + env(safe-area-inset-bottom, 0px));
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  min-block-size: 100dvh;
+  background-color: var(--bg-canvas);
+  color: #f1f5f9;
+  overflow-wrap: break-word;
+  background-image:
+    radial-gradient(620px 380px at 88% -6%, rgba(14, 165, 233, 0.16), transparent 65%),
+    radial-gradient(500px 340px at 8% 34%, rgba(16, 185, 129, 0.1), transparent 68%),
+    radial-gradient(480px 320px at 82% 88%, rgba(56, 189, 248, 0.08), transparent 70%);
+  background-attachment: fixed;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+p,
+li {
+  text-wrap: pretty;
+}
+
+/* Tactile glass surfaces */
+.glass-card {
+  background: linear-gradient(
+    180deg,
+    rgba(22, 30, 44, 0.78) 0%,
+    rgba(13, 18, 28, 0.72) 100%
+  );
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border-subtle);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 10px 30px -16px rgba(0, 0, 0, 0.75);
+  transition:
+    border-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.glass-card-active {
+  background: linear-gradient(
+    165deg,
+    rgba(14, 165, 233, 0.16) 0%,
+    rgba(16, 185, 129, 0.09) 55%,
+    rgba(15, 23, 38, 0.86) 100%
+  );
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(56, 189, 248, 0.48);
+  box-shadow:
+    inset 0 1px 0 rgba(186, 230, 253, 0.22),
+    0 0 0 1px rgba(56, 189, 248, 0.12),
+    0 14px 34px -16px rgba(14, 165, 233, 0.42);
+}
+
+.glass-dock {
+  background: rgba(10, 14, 22, 0.92);
+  backdrop-filter: blur(26px) saturate(160%);
+  -webkit-backdrop-filter: blur(26px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 20px 44px -10px rgba(0, 0, 0, 0.92);
+}
+
+.glass-sheet {
+  background: linear-gradient(
+    180deg,
+    rgba(18, 25, 38, 0.96) 0%,
+    rgba(10, 14, 22, 0.98) 100%
+  );
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 -20px 60px rgba(0, 0, 0, 0.78);
+  overscroll-behavior: contain;
+}
+
+.primary-cta {
+  background: linear-gradient(135deg, #38bdf8 0%, #0ea5e9 48%, #10b981 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 10px 28px -8px rgba(14, 165, 233, 0.55);
+  transition:
+    filter 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) {
+  .glass-card:hover {
+    border-color: rgba(255, 255, 255, 0.16);
+  }
+  .primary-cta:hover {
+    filter: brightness(1.07);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.42),
+      0 14px 32px -6px rgba(16, 185, 129, 0.48);
+  }
+}
+
+/* Subtle horizontal scroll rail without ugly scrollbars */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.safe-top {
+  padding-top: max(0.75rem, env(safe-area-inset-top, 0px));
+}
+
+.safe-bottom {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom, 0px));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

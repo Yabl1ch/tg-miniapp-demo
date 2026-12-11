@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+webapp/node_modules/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Environment
+.env
+bot/.env
+*.local
+
+# Build output
+webapp/dist/
+dist/
+
+# Logs & OS
+*.log
+.DS_Store
+Thumbs.db
