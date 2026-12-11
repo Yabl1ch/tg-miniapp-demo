@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ru" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#06100C" />
+    <meta name="color-scheme" content="dark" />
+    <title>Yabl1ch Studio — Конструктор бота и Mini App</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Unbounded:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+      /* Instant 0ms startup skeleton before React hydrates */
+      html, body {
+        margin: 0;
+        background-color: #06100c;
+        color: #ecfdf5;
+      }
+      @keyframes bootShimmer {
+        0% { background-position: -200% 0; }
+        100% { background-position: 200% 0; }
+      }
+      .boot-shell {
+        max-width: 430px;
+        min-height: 100dvh;
+        margin: 0 auto;
+        background:
+          radial-gradient(circle at 18% 8%, rgba(74, 222, 128, 0.14) 0%, transparent 46%),
+          linear-gradient(145deg, #050d0a 0%, #091712 55%, #0d2119 100%);
+      }
+      .boot-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 16px;
+        border-bottom: 1px solid rgba(74, 222, 128, 0.12);
+        background: rgba(6, 16, 12, 0.94);
+      }
+      .boot-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .boot-shim {
+        background: linear-gradient(
+          90deg,
+          rgba(14, 34, 25, 0.72) 25%,
+          rgba(74, 222, 128, 0.16) 50%,
+          rgba(14, 34, 25, 0.72) 75%
+        );
+        background-size: 200% 100%;
+        animation: bootShimmer 1.4s ease-in-out infinite;
+      }
+      .boot-body {
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .boot-card {
+        border-radius: 22px;
+        border: 1px solid rgba(134, 239, 172, 0.14);
+        background: rgba(14, 32, 24, 0.58);
+        padding: 16px;
+      }
+    </style>
+    <script type="module" crossorigin src="./assets/index-D1k9cBsl.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-D9hHUpP7.css">
+  </head>
+  <body class="bg-[#06100C] text-[#ECFDF5] antialiased selection:bg-[#4ADE80]/25 selection:text-[#ECFDF5]">
+    <div id="root">
+      <div class="boot-shell" aria-hidden="true">
+        <div class="boot-header">
+          <div class="boot-row">
+            <div class="boot-shim" style="width: 38px; height: 38px; border-radius: 9999px;"></div>
+            <div style="display: flex; flex-direction: column; gap: 6px;">
+              <div class="boot-shim" style="width: 116px; height: 13px; border-radius: 6px;"></div>
+              <div class="boot-shim" style="width: 148px; height: 10px; border-radius: 5px;"></div>
+            </div>
+          </div>
+          <div class="boot-shim" style="width: 58px; height: 24px; border-radius: 9999px;"></div>
+        </div>
+        <div class="boot-body">
+          <div class="boot-card" style="display: flex; flex-direction: column; gap: 10px;">
+            <div class="boot-shim" style="width: 150px; height: 22px; border-radius: 9999px;"></div>
+            <div class="boot-shim" style="width: 88%; height: 22px; border-radius: 8px;"></div>
+            <div class="boot-shim" style="width: 72%; height: 22px; border-radius: 8px;"></div>
+            <div class="boot-shim" style="width: 94%; height: 12px; border-radius: 6px; margin-top: 4px;"></div>
+            <div class="boot-shim" style="width: 76%; height: 12px; border-radius: 6px;"></div>
+          </div>
+          <div class="boot-card boot-row">
+            <div class="boot-shim" style="width: 44px; height: 44px; border-radius: 14px; flex-shrink: 0;"></div>
+            <div style="flex: 1; display: flex; flex-direction: column; gap: 8px;">
+              <div class="boot-shim" style="width: 65%; height: 14px; border-radius: 6px;"></div>
+              <div class="boot-shim" style="width: 90%; height: 11px; border-radius: 5px;"></div>
+            </div>
+          </div>
+          <div class="boot-card boot-row">
+            <div class="boot-shim" style="width: 44px; height: 44px; border-radius: 14px; flex-shrink: 0;"></div>
+            <div style="flex: 1; display: flex; flex-direction: column; gap: 8px;">
+              <div class="boot-shim" style="width: 72%; height: 14px; border-radius: 6px;"></div>
+              <div class="boot-shim" style="width: 84%; height: 11px; border-radius: 5px;"></div>
+            </div>
+          </div>
+          <div class="boot-card boot-row">
+            <div class="boot-shim" style="width: 44px; height: 44px; border-radius: 14px; flex-shrink: 0;"></div>
+            <div style="flex: 1; display: flex; flex-direction: column; gap: 8px;">
+              <div class="boot-shim" style="width: 58%; height: 14px; border-radius: 6px;"></div>
+              <div class="boot-shim" style="width: 80%; height: 11px; border-radius: 5px;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
