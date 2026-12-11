@@ -259,6 +259,8 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   },
 ];
 
+export const AVATAR_IMAGE = './images/avatar.webp';
+
 export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
   {
     id: 'glyph-master',
@@ -267,7 +269,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     summary:
       'Локальный редактор шрифтов прямо в браузере без платных подписок. Рисование символов по сетке с калькой, живой предпросмотр слов и сборка сразу в TTF, OTF и WOFF2 одним ZIP-архивом.',
     highlights: ['RU + EN раскладки', 'TTF / OTF / WOFF2', 'Работает локально'],
-    image: './images/glyph-master.png',
+    image: './images/glyph-master.webp',
   },
   {
     id: 'aura-studio',
@@ -276,7 +278,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     summary:
       'Инструмент быстрого подбора визуального стиля перед версткой. Описываете нужное настроение словами — система через нейросеть собирает палитру, шрифтовую пару и готовый дизайн-профиль.',
     highlights: ['Палитры и контраст', 'Подбор шрифтов', 'Экспорт промпта'],
-    image: './images/aura-studio.png',
+    image: './images/aura-studio.webp',
   },
   {
     id: 'yabl1ch-voice',
@@ -285,7 +287,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     summary:
       'Лёгкий войс-ченджер для Windows в реальном времени без рекламы и лишней нагрузки. Модульный тёмный интерфейс, пресеты (Comms Radio, Deep Demon, GLaDOS Bot), шумодав и 10-полосный эквалайзер.',
     highlights: ['Задержка ~21 мс', '10-полосный EQ', 'Шумодав и пресеты'],
-    image: './images/yabl1chvoice.png',
+    image: './images/yabl1chvoice.webp',
   },
   {
     id: 'kora-roastery',
@@ -294,7 +296,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     summary:
       'Витрина обжарочной спешелти-кофе с атмосферной подачей, карточками лотов, плавным скроллом и аккуратной адаптацией под телефон и десктоп.',
     highlights: ['Плавный скролл', 'Витрина лотов', 'Адаптив под мобильные'],
-    image: './images/kora-roastery.png',
+    image: './images/kora-roastery.webp',
     demoUrl: 'https://yabl1ch.github.io/demo-kora-roastery/',
   },
   {
@@ -304,7 +306,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     summary:
       'Интерактивный лендинг сервиса автоматизации и аналитики: модульная Bento-композиция, чёткая структура экранов и живые микровзаимодействия.',
     highlights: ['Bento-сетка', 'Живые переходы', 'Высокая читаемость'],
-    image: './images/pulseflow.png',
+    image: './images/pulseflow.webp',
     demoUrl: 'https://yabl1ch.github.io/demo-pulseflow/',
   },
 ];
@@ -314,7 +316,7 @@ export function formatRubles(amount: number): string {
 }
 
 export function formatDays(days: number): string {
-  const rounded = Math.max(1, Math.ceil(days));
+  const rounded = Math.max(1, Math.round(days));
   const mod10 = rounded % 10;
   const mod100 = rounded % 100;
 
@@ -325,4 +327,9 @@ export function formatDays(days: number): string {
     return `${rounded} дня`;
   }
   return `${rounded} дней`;
+}
+
+export function formatDaysShort(days: number): string {
+  const rounded = Math.max(1, Math.round(days));
+  return `${rounded} дн.`;
 }

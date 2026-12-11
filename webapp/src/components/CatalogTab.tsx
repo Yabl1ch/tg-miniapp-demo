@@ -37,12 +37,7 @@ export function CatalogTab({ cart, onUpdateQty, onOpenCart }: CatalogTabProps) {
   return (
     <div className="space-y-5 pb-40">
       {/* Header Bento Banner */}
-      <motion.section
-        initial={{ opacity: 0, filter: 'blur(8px)', y: 14, scale: 0.985 }}
-        animate={{ opacity: 1, filter: 'blur(0px)', y: 0, scale: 1 }}
-        transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
-        className="glass-card rounded-[26px] p-5 overflow-hidden"
-      >
+      <section className="glass-card rounded-[26px] p-5 overflow-hidden">
         <div
           className="pointer-events-none absolute -top-12 -right-12 w-40 h-40 rounded-full bg-[#4ADE80]/14 blur-3xl"
           aria-hidden="true"
@@ -57,7 +52,7 @@ export function CatalogTab({ cart, onUpdateQty, onOpenCart }: CatalogTabProps) {
         <p className="mt-2 text-[13.5px] leading-relaxed text-[#B7E4CE]">
           Попробуйте фильтры, добавьте пару позиций и откройте корзину. Такой же удобный каталог можно собрать под ваши товары или услуги.
         </p>
-      </motion.section>
+      </section>
 
       {/* Category filter rail with sliding emerald pill */}
       <div
@@ -96,19 +91,11 @@ export function CatalogTab({ cart, onUpdateQty, onOpenCart }: CatalogTabProps) {
 
       {/* Product Bento Cards */}
       <div className="grid grid-cols-1 gap-3.5">
-        {filteredItems.map((item, idx) => {
+        {filteredItems.map((item) => {
           const qty = cart[item.id] ?? 0;
           return (
-            <motion.article
+            <article
               key={item.id}
-              layout
-              initial={{ opacity: 0, filter: 'blur(8px)', y: 16, scale: 0.985 }}
-              animate={{ opacity: 1, filter: 'blur(0px)', y: 0, scale: 1 }}
-              transition={{
-                delay: idx * 0.045,
-                duration: 0.36,
-                ease: [0.22, 1, 0.36, 1],
-              }}
               className="glass-card rounded-[24px] p-3.5 flex flex-col gap-3 overflow-hidden"
             >
               <span className="ds-card-sweep-bar" aria-hidden="true" />
@@ -187,7 +174,7 @@ export function CatalogTab({ cart, onUpdateQty, onOpenCart }: CatalogTabProps) {
                   </div>
                 )}
               </div>
-            </motion.article>
+            </article>
           );
         })}
       </div>
@@ -195,9 +182,10 @@ export function CatalogTab({ cart, onUpdateQty, onOpenCart }: CatalogTabProps) {
       {/* Floating Cart Banner when items exist */}
       {totalCount > 0 && (
         <motion.div
-          initial={{ opacity: 0, y: 20, scale: 0.96 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          className="fixed left-1/2 -translate-x-1/2 bottom-[calc(5.6rem+env(safe-area-inset-bottom,0px))] w-[calc(100%-2rem)] max-w-[398px] z-30"
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
+          className="fixed left-1/2 -translate-x-1/2 bottom-[calc(5.6rem+env(safe-area-inset-bottom,0px))] w-[calc(100%-1.5rem)] max-w-[398px] z-30"
         >
           <motion.button
             type="button"

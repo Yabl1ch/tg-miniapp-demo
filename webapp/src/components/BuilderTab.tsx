@@ -40,15 +40,13 @@ interface BuilderTabProps {
 }
 
 const blurEntrance = {
-  hidden: { opacity: 0, filter: 'blur(8px)', y: 16, scale: 0.985 },
+  hidden: { opacity: 0, y: 10 },
   visible: (index: number) => ({
     opacity: 1,
-    filter: 'blur(0px)',
     y: 0,
-    scale: 1,
     transition: {
-      delay: index * 0.045,
-      duration: 0.36,
+      delay: index * 0.035,
+      duration: 0.24,
       ease: [0.22, 1, 0.36, 1] as const,
     },
   }),

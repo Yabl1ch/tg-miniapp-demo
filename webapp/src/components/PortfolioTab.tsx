@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   ArrowUpRight,
@@ -16,16 +17,62 @@ const metrics = [
   { label: 'Сделка', value: 'Через Kwork' },
 ];
 
+interface PortfolioImageProps {
+  src: string;
+  alt: string;
+  category: string;
+}
+
+function PortfolioImage({ src, alt, category }: PortfolioImageProps) {
+  const imgRef = useRef<HTMLImageElement | null>(null);
+  const [loaded, setLoaded] = useState<boolean>(false);
+
+  useEffect(() => {
+    if (imgRef.current?.complete && imgRef.current.naturalWidth > 0) {
+      setLoaded(true);
+    }
+  }, [src]);
+
+  return (
+    <div className="relative rounded-[16px] overflow-hidden border border-[#86EFAC]/18 bg-[#050D0A] aspect-video">
+      {/* Shimmer skeleton overlay that fades out smoothly onLoad */}
+      <div
+        aria-hidden="true"
+        className={`absolute inset-0 ds-shimmer transition-opacity duration-300 pointer-events-none ${
+          loaded ? 'opacity-0' : 'opacity-100'
+        }`}
+      />
+
+      <img
+        ref={imgRef}
+        src={src}
+        alt={alt}
+        width={800}
+        height={450}
+        decoding="async"
+        onLoad={() => setLoaded(true)}
+        onError={() => setLoaded(true)}
+        className={`w-full h-full object-cover block transition-[opacity,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.035] ${
+          loaded ? 'opacity-100' : 'opacity-0'
+        }`}
+      />
+
+      <div
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#06100C]/75 to-transparent"
+        aria-hidden="true"
+      />
+      <span className="absolute top-2.5 left-2.5 rounded-full bg-[#06100C]/88 backdrop-blur-md border border-[#4ADE80]/30 px-2.5 py-1 text-[10.5px] font-semibold text-[#86EFAC]">
+        {category}
+      </span>
+    </div>
+  );
+}
+
 export function PortfolioTab() {
   return (
     <div className="space-y-5 pb-32">
       {/* Studio Intro Bento */}
-      <motion.section
-        initial={{ opacity: 0, filter: 'blur(8px)', y: 14, scale: 0.985 }}
-        animate={{ opacity: 1, filter: 'blur(0px)', y: 0, scale: 1 }}
-        transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
-        className="glass-card rounded-[26px] p-5 overflow-hidden"
-      >
+      <section className="glass-card rounded-[26px] p-5 overflow-hidden">
         <div
           className="pointer-events-none absolute -top-12 -right-12 w-40 h-40 rounded-full bg-[#4ADE80]/14 blur-3xl"
           aria-hidden="true"
@@ -52,38 +99,21 @@ export function PortfolioTab() {
             </div>
           ))}
         </div>
-      </motion.section>
+      </section>
 
       {/* Real Screenshot Project Cards */}
       <div className="space-y-4">
-        {PORTFOLIO_PROJECTS.map((project, idx) => (
-          <motion.article
+        {PORTFOLIO_PROJECTS.map((project) => (
+          <article
             key={project.id}
-            initial={{ opacity: 0, filter: 'blur(8px)', y: 16, scale: 0.985 }}
-            animate={{ opacity: 1, filter: 'blur(0px)', y: 0, scale: 1 }}
-            transition={{
-              delay: 0.05 + idx * 0.05,
-              duration: 0.36,
-              ease: [0.22, 1, 0.36, 1],
-            }}
             className="group glass-card rounded-[24px] p-3.5 space-y-3 overflow-hidden"
           >
             <span className="ds-card-sweep-bar" aria-hidden="true" />
-            <div className="relative rounded-[16px] overflow-hidden border border-[#86EFAC]/18 bg-[#050D0A]">
-              <img
-                src={project.image}
-                alt={project.title}
-                loading="lazy"
-                className="w-full aspect-video object-cover block transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.035]"
-              />
-              <div
-                className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#06100C]/75 to-transparent"
-                aria-hidden="true"
-              />
-              <span className="absolute top-2.5 left-2.5 rounded-full bg-[#06100C]/85 backdrop-blur-md border border-[#4ADE80]/30 px-2.5 py-1 text-[10.5px] font-semibold text-[#86EFAC]">
-                {project.category}
-              </span>
-            </div>
+            <PortfolioImage
+              src={project.image}
+              alt={project.title}
+              category={project.category}
+            />
 
             <div className="px-1">
               <h2 className="text-[15.5px] font-semibold text-[#ECFDF5] tracking-[-0.015em]">
@@ -120,17 +150,12 @@ export function PortfolioTab() {
                 </motion.button>
               )}
             </div>
-          </motion.article>
+          </article>
         ))}
       </div>
 
       {/* External CTA links (100% vector SVG icons, zero emojis) */}
-      <motion.section
-        initial={{ opacity: 0, filter: 'blur(8px)', y: 14 }}
-        animate={{ opacity: 1, filter: 'blur(0px)', y: 0 }}
-        transition={{ delay: 0.2, duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
-        className="space-y-2.5 pt-1"
-      >
+      <section className="space-y-2.5 pt-1">
         <motion.button
           type="button"
           whileTap={{ scale: 0.97 }}
@@ -158,7 +183,7 @@ export function PortfolioTab() {
           </span>
           <ExternalLink className="w-4 h-4 text-[#78B898]" aria-hidden="true" />
         </motion.button>
-      </motion.section>
+      </section>
     </div>
   );
 }
