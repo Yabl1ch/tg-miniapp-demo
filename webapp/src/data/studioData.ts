@@ -55,7 +55,8 @@ export interface PortfolioProject {
   category: string;
   summary: string;
   highlights: string[];
-  artwork: 'glyph-master' | 'aura-studio' | 'yabl1ch-voice';
+  image: string;
+  demoUrl?: string;
 }
 
 export const STUDIO_LINKS = {
@@ -266,7 +267,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     summary:
       'Локальный редактор шрифтов прямо в браузере без платных подписок. Рисование символов по сетке с калькой, живой предпросмотр слов и сборка сразу в TTF, OTF и WOFF2 одним ZIP-архивом.',
     highlights: ['RU + EN раскладки', 'TTF / OTF / WOFF2', 'Работает локально'],
-    artwork: 'glyph-master',
+    image: './images/glyph-master.png',
   },
   {
     id: 'aura-studio',
@@ -275,7 +276,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     summary:
       'Инструмент быстрого подбора визуального стиля перед версткой. Описываете нужное настроение словами — система через нейросеть собирает палитру, шрифтовую пару и готовый дизайн-профиль.',
     highlights: ['Палитры и контраст', 'Подбор шрифтов', 'Экспорт промпта'],
-    artwork: 'aura-studio',
+    image: './images/aura-studio.png',
   },
   {
     id: 'yabl1ch-voice',
@@ -284,7 +285,27 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     summary:
       'Лёгкий войс-ченджер для Windows в реальном времени без рекламы и лишней нагрузки. Модульный тёмный интерфейс, пресеты (Comms Radio, Deep Demon, GLaDOS Bot), шумодав и 10-полосный эквалайзер.',
     highlights: ['Задержка ~21 мс', '10-полосный EQ', 'Шумодав и пресеты'],
-    artwork: 'yabl1ch-voice',
+    image: './images/yabl1chvoice.png',
+  },
+  {
+    id: 'kora-roastery',
+    title: 'KORA ROASTERY',
+    category: 'Демо-лендинг',
+    summary:
+      'Витрина обжарочной спешелти-кофе с атмосферной подачей, карточками лотов, плавным скроллом и аккуратной адаптацией под телефон и десктоп.',
+    highlights: ['Плавный скролл', 'Витрина лотов', 'Адаптив под мобильные'],
+    image: './images/kora-roastery.png',
+    demoUrl: 'https://yabl1ch.github.io/demo-kora-roastery/',
+  },
+  {
+    id: 'pulseflow',
+    title: 'PulseFlow',
+    category: 'Демо-лендинг',
+    summary:
+      'Интерактивный лендинг сервиса автоматизации и аналитики: модульная Bento-композиция, чёткая структура экранов и живые микровзаимодействия.',
+    highlights: ['Bento-сетка', 'Живые переходы', 'Высокая читаемость'],
+    image: './images/pulseflow.png',
+    demoUrl: 'https://yabl1ch.github.io/demo-pulseflow/',
   },
 ];
 

@@ -40,11 +40,12 @@ interface BuilderTabProps {
 }
 
 const blurEntrance = {
-  hidden: { opacity: 0, filter: 'blur(8px)', y: 14 },
+  hidden: { opacity: 0, filter: 'blur(8px)', y: 16, scale: 0.985 },
   visible: (index: number) => ({
     opacity: 1,
     filter: 'blur(0px)',
     y: 0,
+    scale: 1,
     transition: {
       delay: index * 0.045,
       duration: 0.36,
@@ -97,35 +98,35 @@ export function BuilderTab({
 }: BuilderTabProps) {
   return (
     <div className="space-y-6 pb-48">
-      {/* Intro Hero */}
+      {/* Intro Bento Hero */}
       <motion.section
         custom={0}
         initial="hidden"
         animate="visible"
         variants={blurEntrance}
-        className="glass-card rounded-3xl p-5 relative overflow-hidden"
+        className="glass-card rounded-[26px] p-5 overflow-hidden"
       >
         <div
-          className="pointer-events-none absolute -top-12 -right-10 w-40 h-40 rounded-full bg-sky-400/15 blur-2xl"
+          className="pointer-events-none absolute -top-14 -right-12 w-44 h-44 rounded-full bg-[#4ADE80]/14 blur-3xl"
           aria-hidden="true"
         />
-        <div className="inline-flex items-center gap-2 rounded-full border border-sky-400/25 bg-sky-400/10 px-3 py-1 text-[11px] font-semibold tracking-wide text-sky-300 mb-3">
-          <Layers className="w-3.5 h-3.5" aria-hidden="true" />
-          <span>Интерактивный расчёт стоимости</span>
+        <div className="inline-flex items-center gap-2 rounded-full border border-[#4ADE80]/30 bg-[#4ADE80]/12 px-3 py-1 hud-label text-[#86EFAC] mb-3">
+          <Layers className="w-3.5 h-3.5 text-[#4ADE80]" aria-hidden="true" />
+          <span>Интерактивный расчёт</span>
         </div>
-        <h1 className="text-[22px] leading-tight font-bold tracking-tight text-slate-50">
+        <h1 className="text-[19.5px] leading-[1.2] font-semibold tracking-[-0.025em] text-[#ECFDF5]">
           Соберите бота или Mini App за 30 секунд
         </h1>
-        <p className="mt-2 text-[13.5px] leading-relaxed text-slate-400">
-          Выберите основу и нужные функции. Цена и ориентировочный срок пересчитаются сразу, а готовый расчёт можно отправить в бот одной кнопкой.
+        <p className="mt-2.5 text-[13.5px] leading-relaxed text-[#B7E4CE]">
+          Выберите основу и нужные модули. Цена и ориентировочный срок пересчитаются сразу, а готовый расчёт уйдёт в бот одной кнопкой.
         </p>
       </motion.section>
 
       {/* Step 1: Project Type */}
       <motion.section custom={1} initial="hidden" animate="visible" variants={blurEntrance}>
         <div className="flex items-center justify-between mb-3 px-1">
-          <h2 className="text-[15px] font-semibold text-slate-100">1. Тип проекта</h2>
-          <span className="text-[12px] text-slate-400 mono-num">5 направлений</span>
+          <h2 className="hud-label text-[#B7E4CE]">01 / Тип проекта</h2>
+          <span className="hud-label text-[#78B898]">5 форматов</span>
         </div>
 
         <div className="grid grid-cols-1 gap-2.5">
@@ -140,15 +141,16 @@ export function BuilderTab({
                   hapticImpact('light');
                   onSelectType(item.id);
                 }}
-                className={`w-full text-left rounded-2xl p-3.5 flex items-center gap-3.5 cursor-pointer ${
+                className={`w-full text-left rounded-[20px] p-3.5 flex items-center gap-3.5 cursor-pointer overflow-hidden ${
                   active ? 'glass-card-active' : 'glass-card'
                 }`}
               >
+                <span className="ds-card-sweep-bar" aria-hidden="true" />
                 <div
-                  className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
+                  className={`w-11 h-11 rounded-[14px] flex items-center justify-center shrink-0 transition-colors ${
                     active
-                      ? 'bg-sky-400/20 text-sky-300 border border-sky-400/40'
-                      : 'bg-slate-800/80 text-slate-300 border border-white/8'
+                      ? 'bg-[#4ADE80]/18 text-[#4ADE80] border border-[#4ADE80]/45 shadow-[0_0_16px_rgba(74,222,128,0.22)]'
+                      : 'bg-[#091A13]/85 text-[#B7E4CE] border border-[#86EFAC]/14'
                   }`}
                 >
                   {renderProjectIcon(item.icon)}
@@ -156,14 +158,14 @@ export function BuilderTab({
 
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[14.5px] font-semibold text-slate-100">
+                    <span className="text-[14px] font-semibold text-[#ECFDF5]">
                       {item.title}
                     </span>
-                    <span className="text-[13px] font-semibold mono-num text-sky-300 shrink-0">
+                    <span className="text-[12.5px] font-semibold mono-num text-[#4ADE80] shrink-0">
                       от {formatRubles(item.basePrice)}
                     </span>
                   </div>
-                  <p className="mt-0.5 text-[12.5px] leading-snug text-slate-400">
+                  <p className="mt-0.5 text-[12.5px] leading-snug text-[#78B898]">
                     {item.description}
                   </p>
                 </div>
@@ -171,8 +173,8 @@ export function BuilderTab({
                 <div
                   className={`w-5 h-5 rounded-full flex items-center justify-center shrink-0 border transition-all ${
                     active
-                      ? 'bg-emerald-400 border-emerald-300 text-slate-950'
-                      : 'border-slate-600/80 bg-slate-900/60'
+                      ? 'bg-[#4ADE80] border-[#86EFAC] text-[#052014]'
+                      : 'border-[#86EFAC]/25 bg-[#06100C]/70'
                   }`}
                   aria-hidden="true"
                 >
@@ -187,8 +189,8 @@ export function BuilderTab({
       {/* Step 2: Modules */}
       <motion.section custom={2} initial="hidden" animate="visible" variants={blurEntrance}>
         <div className="flex items-center justify-between mb-3 px-1">
-          <h2 className="text-[15px] font-semibold text-slate-100">2. Модули и функции</h2>
-          <span className="text-[12px] text-emerald-300 mono-num">
+          <h2 className="hud-label text-[#B7E4CE]">02 / Модули и функции</h2>
+          <span className="hud-label text-[#4ADE80]">
             Выбрано: {selectedModules.length}
           </span>
         </div>
@@ -206,15 +208,16 @@ export function BuilderTab({
                   onToggleModule(mod.id);
                 }}
                 aria-pressed={active}
-                className={`w-full text-left rounded-2xl p-3.5 flex items-start gap-3 cursor-pointer ${
+                className={`w-full text-left rounded-[20px] p-3.5 flex items-start gap-3 cursor-pointer overflow-hidden ${
                   active ? 'glass-card-active' : 'glass-card'
                 }`}
               >
+                <span className="ds-card-sweep-bar" aria-hidden="true" />
                 <div
-                  className={`w-9 h-9 mt-0.5 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
+                  className={`w-9 h-9 mt-0.5 rounded-[12px] flex items-center justify-center shrink-0 transition-colors ${
                     active
-                      ? 'bg-emerald-400/20 text-emerald-300 border border-emerald-400/40'
-                      : 'bg-slate-800/80 text-slate-300 border border-white/8'
+                      ? 'bg-[#4ADE80]/20 text-[#4ADE80] border border-[#4ADE80]/45'
+                      : 'bg-[#091A13]/85 text-[#B7E4CE] border border-[#86EFAC]/14'
                   }`}
                 >
                   {renderModuleIcon(mod.icon)}
@@ -222,14 +225,14 @@ export function BuilderTab({
 
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[14px] font-semibold text-slate-100">
+                    <span className="text-[14px] font-semibold text-[#ECFDF5]">
                       {mod.title}
                     </span>
-                    <span className="text-[12.5px] font-semibold mono-num text-emerald-300 shrink-0">
+                    <span className="text-[12.5px] font-semibold mono-num text-[#86EFAC] shrink-0">
                       +{formatRubles(mod.price)}
                     </span>
                   </div>
-                  <p className="mt-0.5 text-[12px] leading-snug text-slate-400">
+                  <p className="mt-0.5 text-[12px] leading-snug text-[#78B898]">
                     {mod.description}
                   </p>
                 </div>
@@ -237,15 +240,15 @@ export function BuilderTab({
                 {/* Tactile pill toggle */}
                 <div
                   className={`w-10 h-6 mt-1 rounded-full p-0.5 shrink-0 transition-colors ${
-                    active ? 'bg-emerald-400/90' : 'bg-slate-700/80'
+                    active ? 'bg-[#4ADE80]' : 'bg-[#122B20]'
                   }`}
                   aria-hidden="true"
                 >
                   <motion.div
                     layout
                     transition={{ type: 'spring', stiffness: 520, damping: 32 }}
-                    className={`w-5 h-5 rounded-full bg-white shadow-sm ${
-                      active ? 'ml-auto' : 'ml-0'
+                    className={`w-5 h-5 rounded-full shadow-sm ${
+                      active ? 'ml-auto bg-[#052014]' : 'ml-0 bg-[#B7E4CE]'
                     }`}
                   />
                 </div>
@@ -258,13 +261,13 @@ export function BuilderTab({
       {/* Step 3: Urgency */}
       <motion.section custom={3} initial="hidden" animate="visible" variants={blurEntrance}>
         <div className="flex items-center justify-between mb-3 px-1">
-          <h2 className="text-[15px] font-semibold text-slate-100 flex items-center gap-1.5">
-            <Zap className="w-4 h-4 text-sky-400" aria-hidden="true" />
-            <span>3. Темп разработки</span>
+          <h2 className="hud-label text-[#B7E4CE] flex items-center gap-1.5">
+            <Zap className="w-3.5 h-3.5 text-[#4ADE80]" aria-hidden="true" />
+            <span>03 / Темп разработки</span>
           </h2>
         </div>
 
-        <div className="glass-card rounded-2xl p-1.5 grid grid-cols-3 gap-1">
+        <div className="glass-card rounded-[20px] p-1.5 grid grid-cols-3 gap-1">
           {URGENCY_OPTIONS.map((option) => {
             const active = urgency === option.id;
             return (
@@ -275,24 +278,24 @@ export function BuilderTab({
                   hapticSelection();
                   onSelectUrgency(option.id);
                 }}
-                className="relative rounded-xl py-2.5 px-2 text-center cursor-pointer transition-colors"
+                className="relative rounded-[14px] py-2.5 px-2 text-center cursor-pointer transition-colors"
               >
                 {active && (
                   <motion.div
                     layoutId="urgency-pill"
-                    transition={{ type: 'spring', stiffness: 440, damping: 32 }}
-                    className="absolute inset-0 rounded-xl bg-gradient-to-br from-sky-400/25 to-emerald-400/20 border border-sky-400/40 shadow-sm"
+                    transition={{ type: 'spring', stiffness: 360, damping: 28 }}
+                    className="absolute inset-0 rounded-[14px] bg-[#4ADE80]/20 border border-[#4ADE80]/50 shadow-[0_0_20px_rgba(74,222,128,0.18)]"
                   />
                 )}
                 <div className="relative z-10">
                   <div
                     className={`text-[13px] font-semibold ${
-                      active ? 'text-white' : 'text-slate-300'
+                      active ? 'text-[#ECFDF5]' : 'text-[#B7E4CE]'
                     }`}
                   >
                     {option.title}
                   </div>
-                  <div className="text-[10.5px] text-slate-400 mt-0.5 leading-tight">
+                  <div className="text-[10.5px] text-[#78B898] mt-0.5 leading-tight">
                     {option.subtitle}
                   </div>
                 </div>
@@ -304,8 +307,8 @@ export function BuilderTab({
 
       {/* Step 4: Optional Note */}
       <motion.section custom={4} initial="hidden" animate="visible" variants={blurEntrance}>
-        <label htmlFor="project-note" className="block text-[14px] font-semibold text-slate-200 mb-2 px-1">
-          Коротко о задаче (по желанию)
+        <label htmlFor="project-note" className="block hud-label text-[#B7E4CE] mb-2 px-1">
+          04 / Коротко о задаче (по желанию)
         </label>
         <textarea
           id="project-note"
@@ -313,9 +316,9 @@ export function BuilderTab({
           value={comment}
           onChange={(event) => onChangeComment(event.target.value)}
           placeholder="Например: бот для записи в барбершоп с напоминаниями за 2 часа"
-          className="w-full glass-card rounded-2xl px-4 py-3 text-[13.5px] text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-sky-400/50 resize-none"
+          className="w-full glass-card rounded-[20px] px-4 py-3 text-[13.5px] text-[#ECFDF5] placeholder:text-[#78B898]/60 focus:outline-none focus:border-[#4ADE80]/55 resize-none"
         />
-        <p className="mt-2 px-1 text-[11.5px] text-slate-500">
+        <p className="mt-2 px-1 text-[11.5px] text-[#78B898]">
           Ориентировочный расчёт — точные детали и срок ({formatDays(1)}–{formatDays(7)}) уточняем в переписке перед стартом.
         </p>
       </motion.section>

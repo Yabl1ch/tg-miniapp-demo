@@ -73,10 +73,10 @@ export function initTelegramWebApp(): TelegramEnvironment {
     tg.ready();
     tg.expand();
     if (typeof tg.setHeaderColor === 'function') {
-      tg.setHeaderColor('#090C12');
+      tg.setHeaderColor('#06100C');
     }
     if (typeof tg.setBackgroundColor === 'function') {
-      tg.setBackgroundColor('#090C12');
+      tg.setBackgroundColor('#06100C');
     }
   } catch (error) {
     console.error('[TelegramWebApp] Failed to initialize WebApp chrome:', error);

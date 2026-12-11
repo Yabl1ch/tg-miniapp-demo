@@ -56,7 +56,7 @@ export function CartSheet({
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
             onClick={onClose}
-            className="fixed inset-0 bg-slate-950/70 backdrop-blur-sm"
+            className="fixed inset-0 bg-[#030A07]/75 backdrop-blur-sm"
             style={{ overscrollBehavior: 'contain' }}
           />
 
@@ -65,23 +65,23 @@ export function CartSheet({
             initial={{ y: '100%' }}
             animate={{ y: 0 }}
             exit={{ y: '100%' }}
-            transition={{ type: 'spring', stiffness: 380, damping: 36 }}
+            transition={{ type: 'spring', stiffness: 360, damping: 34 }}
             className="relative z-10 w-full max-w-[430px] glass-sheet rounded-t-[28px] px-5 pt-3 safe-bottom max-h-[82dvh] flex flex-col"
           >
             {/* Drag handle visual */}
-            <div className="w-10 h-1 rounded-full bg-slate-600/70 mx-auto mb-3.5" aria-hidden="true" />
+            <div className="w-10 h-1 rounded-full bg-[#86EFAC]/30 mx-auto mb-3.5" aria-hidden="true" />
 
             {/* Header */}
-            <div className="flex items-center justify-between pb-3 border-b border-white/8">
+            <div className="flex items-center justify-between pb-3 border-b border-[#86EFAC]/12">
               <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-xl bg-sky-400/15 border border-sky-400/35 flex items-center justify-center text-sky-300">
+                <div className="w-9 h-9 rounded-[12px] bg-[#4ADE80]/15 border border-[#4ADE80]/40 flex items-center justify-center text-[#4ADE80]">
                   <ShoppingBag className="w-4 h-4" aria-hidden="true" />
                 </div>
                 <div>
-                  <h2 className="text-[16px] font-bold text-slate-50 leading-tight">
+                  <h2 className="text-[15px] font-semibold text-[#ECFDF5] leading-tight">
                     Корзина заказа
                   </h2>
-                  <p className="text-[12px] text-slate-400">Демо-режим магазина</p>
+                  <p className="text-[12px] text-[#78B898]">Демо-режим магазина</p>
                 </div>
               </div>
 
@@ -94,7 +94,7 @@ export function CartSheet({
                       hapticImpact('light');
                       onClearCart();
                     }}
-                    className="w-9 h-9 rounded-xl flex items-center justify-center text-slate-400 hover:text-rose-300 hover:bg-white/5 cursor-pointer transition-colors"
+                    className="w-9 h-9 rounded-[12px] flex items-center justify-center text-[#78B898] hover:text-rose-300 hover:bg-[#4ADE80]/10 cursor-pointer transition-colors"
                   >
                     <Trash2 className="w-4 h-4" aria-hidden="true" />
                   </button>
@@ -103,7 +103,7 @@ export function CartSheet({
                   type="button"
                   aria-label="Закрыть корзину"
                   onClick={onClose}
-                  className="w-9 h-9 rounded-xl flex items-center justify-center text-slate-300 bg-white/6 hover:bg-white/10 cursor-pointer transition-colors"
+                  className="w-9 h-9 rounded-[12px] flex items-center justify-center text-[#B7E4CE] bg-[#4ADE80]/10 hover:bg-[#4ADE80]/18 cursor-pointer transition-colors"
                 >
                   <X className="w-4 h-4" aria-hidden="true" />
                 </button>
@@ -114,8 +114,8 @@ export function CartSheet({
             <div className="py-4 space-y-2.5 overflow-y-auto flex-1">
               {cartItems.length === 0 ? (
                 <div className="py-10 text-center space-y-2">
-                  <p className="text-[14.5px] font-semibold text-slate-200">Корзина пока пуста</p>
-                  <p className="text-[12.5px] text-slate-400">
+                  <p className="text-[14.5px] font-semibold text-[#ECFDF5]">Корзина пока пуста</p>
+                  <p className="text-[12.5px] text-[#78B898]">
                     Добавьте нужные позиции из каталога, чтобы проверить оформление заказа.
                   </p>
                 </div>
@@ -123,18 +123,18 @@ export function CartSheet({
                 cartItems.map((item) => (
                   <div
                     key={item.id}
-                    className="rounded-2xl bg-slate-900/75 border border-white/8 p-3.5 flex items-center justify-between gap-3"
+                    className="rounded-[18px] bg-[#0B1C14]/85 border border-[#86EFAC]/15 p-3.5 flex items-center justify-between gap-3"
                   >
                     <div className="min-w-0 flex-1">
-                      <div className="text-[14px] font-semibold text-slate-100 leading-snug">
+                      <div className="text-[14px] font-semibold text-[#ECFDF5] leading-snug">
                         {item.title}
                       </div>
-                      <div className="text-[12.5px] mono-num text-sky-300 mt-0.5">
+                      <div className="text-[12.5px] mono-num text-[#4ADE80] mt-0.5">
                         {formatRubles(item.price)} × {item.qty}
                       </div>
                     </div>
 
-                    <div className="inline-flex items-center gap-1 rounded-xl bg-slate-800/90 border border-white/10 p-1 shrink-0">
+                    <div className="inline-flex items-center gap-1 rounded-[12px] bg-[#122B20]/90 border border-[#86EFAC]/18 p-1 shrink-0">
                       <button
                         type="button"
                         aria-label={`Уменьшить ${item.title}`}
@@ -142,11 +142,11 @@ export function CartSheet({
                           hapticImpact('light');
                           onUpdateQty(item.id, -1);
                         }}
-                        className="w-8 h-8 rounded-lg flex items-center justify-center text-slate-300 hover:bg-white/10 cursor-pointer"
+                        className="w-8 h-8 rounded-[9px] flex items-center justify-center text-[#B7E4CE] hover:bg-[#4ADE80]/15 cursor-pointer"
                       >
                         <Minus className="w-3.5 h-3.5" aria-hidden="true" />
                       </button>
-                      <span className="min-w-6 text-center text-[13px] font-bold mono-num text-white">
+                      <span className="min-w-6 text-center text-[13px] font-bold mono-num text-[#ECFDF5]">
                         {item.qty}
                       </span>
                       <button
@@ -156,7 +156,7 @@ export function CartSheet({
                           hapticImpact('light');
                           onUpdateQty(item.id, 1);
                         }}
-                        className="w-8 h-8 rounded-lg flex items-center justify-center text-slate-300 hover:bg-white/10 cursor-pointer"
+                        className="w-8 h-8 rounded-[9px] flex items-center justify-center text-[#B7E4CE] hover:bg-[#4ADE80]/15 cursor-pointer"
                       >
                         <Plus className="w-3.5 h-3.5" aria-hidden="true" />
                       </button>
@@ -168,20 +168,20 @@ export function CartSheet({
 
             {/* Footer */}
             {cartItems.length > 0 && (
-              <div className="pt-3 pb-2 border-t border-white/8 space-y-3">
+              <div className="pt-3 pb-2 border-t border-[#86EFAC]/12 space-y-3">
                 <div className="flex items-baseline justify-between px-1">
-                  <span className="text-[13.5px] text-slate-400">Итого по демо-заказу</span>
+                  <span className="text-[13.5px] text-[#B7E4CE]">Итого по демо-заказу</span>
                   <AnimatedNumber
                     value={totalSum}
                     formatter={formatRubles}
-                    className="text-[20px] font-bold mono-num text-slate-50"
+                    className="text-[20px] font-bold mono-num text-[#ECFDF5]"
                   />
                 </div>
                 <motion.button
                   type="button"
                   whileTap={{ scale: 0.97 }}
                   onClick={onCheckout}
-                  className="w-full primary-cta rounded-2xl py-3.5 px-4 flex items-center justify-center gap-2 text-[14.5px] font-bold text-slate-950 cursor-pointer"
+                  className="w-full primary-cta rounded-[16px] py-3.5 px-4 flex items-center justify-center gap-2 text-[14px] font-bold cursor-pointer"
                 >
                   <Send className="w-4 h-4" aria-hidden="true" />
                   <span>Оформить демо-заказ</span>

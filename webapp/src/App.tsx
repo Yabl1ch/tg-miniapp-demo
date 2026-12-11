@@ -39,34 +39,6 @@ const NAV_ITEMS: { id: TabId; label: string }[] = [
   { id: 'portfolio', label: 'Портфолио' },
 ];
 
-function StudioMark() {
-  return (
-    <svg viewBox="0 0 36 36" fill="none" className="w-9 h-9 shrink-0" aria-hidden="true">
-      <defs>
-        <linearGradient id="studio-mark-grad" x1="2" y1="2" x2="34" y2="34" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#38BDF8" />
-          <stop offset="100%" stopColor="#34D399" />
-        </linearGradient>
-      </defs>
-      <rect width="36" height="36" rx="11" fill="#0F1727" stroke="rgba(56,189,248,0.42)" />
-      <path
-        d="M11.5 11.5L18 19.2L24.5 11.5"
-        stroke="url(#studio-mark-grad)"
-        strokeWidth="2.6"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M18 19.2V25.5"
-        stroke="url(#studio-mark-grad)"
-        strokeWidth="2.6"
-        strokeLinecap="round"
-      />
-      <circle cx="25.5" cy="24.5" r="2.2" fill="#34D399" />
-    </svg>
-  );
-}
-
 export function App() {
   const [tgEnv, setTgEnv] = useState<TelegramEnvironment>({
     isTelegram: false,
@@ -104,7 +76,7 @@ export function App() {
     }
 
     const lenis = new Lenis({
-      duration: 1.05,
+      duration: 1.15,
       easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
       touchMultiplier: 1.4,
@@ -123,7 +95,6 @@ export function App() {
     };
   }, []);
 
-  // Scroll smoothly to top when switching tabs
   const handleTabChange = (nextTab: TabId) => {
     if (nextTab === activeTab) return;
     hapticSelection();
@@ -255,19 +226,26 @@ export function App() {
   };
 
   return (
-    <div className="min-h-[100dvh] w-full flex flex-col items-center">
-      {/* Main mobile-first app shell */}
+    <div className="ds-canvas w-full flex flex-col items-center">
+      {/* Main mobile-first Bento shell */}
       <div className="w-full max-w-[430px] min-h-[100dvh] flex flex-col relative">
-        {/* Sticky Top Header */}
-        <header className="sticky top-0 z-30 safe-top px-4 pb-3 bg-[#090C12]/80 backdrop-blur-xl border-b border-white/[0.06]">
-          <div className="flex items-center justify-between gap-3">
-            <div className="flex items-center gap-2.5 min-w-0">
-              <StudioMark />
+        {/* Floating Bento Capsule Header */}
+        <header className="sticky top-0 z-30 safe-top px-4 pb-2">
+          <div className="glass-dock rounded-[22px] px-3.5 py-2.5 flex items-center justify-between gap-3">
+            <div className="flex items-center gap-3 min-w-0">
+              <img
+                src="./images/avatar.jpg"
+                alt="Yabl1ch"
+                className="w-10 h-10 rounded-full object-cover shrink-0 border-[1.5px] border-[#4ADE80]/45 shadow-[0_0_16px_rgba(74,222,128,0.22)]"
+              />
               <div className="min-w-0">
-                <div className="text-[14.5px] font-bold tracking-tight text-slate-50 leading-tight">
+                <div
+                  className="text-[13.5px] font-semibold tracking-[-0.02em] text-[#ECFDF5] leading-tight"
+                  style={{ fontFamily: 'var(--font-display)' }}
+                >
                   Yabl1ch Studio
                 </div>
-                <div className="text-[11.5px] text-slate-400 leading-tight mt-0.5">
+                <div className="text-[11.5px] text-[#78B898] leading-tight mt-0.5">
                   {tgEnv.userName
                     ? `Привет, ${tgEnv.userName}`
                     : 'Конструктор бота и Mini App'}
@@ -276,14 +254,12 @@ export function App() {
             </div>
 
             <div className="flex items-center gap-2 shrink-0">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-900/90 border border-white/10 px-2.5 py-1 text-[11px] font-medium text-slate-300">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#091A13] border border-[#86EFAC]/20 px-2.5 py-1 text-[10.5px] font-medium text-[#B7E4CE] mono-num">
                 <span
-                  className={`w-1.5 h-1.5 rounded-full ${
-                    tgEnv.isTelegram ? 'bg-emerald-400' : 'bg-sky-400'
-                  }`}
+                  className="w-1.5 h-1.5 rounded-full bg-[#4ADE80] shadow-[0_0_8px_#4ADE80]"
                   aria-hidden="true"
                 />
-                <span>{tgEnv.isTelegram ? 'Telegram' : 'Демо'}</span>
+                <span>{tgEnv.isTelegram ? 'TG' : 'Демо'}</span>
               </span>
 
               {cartCount > 0 && (
@@ -295,10 +271,10 @@ export function App() {
                     hapticImpact('light');
                     setCartOpen(true);
                   }}
-                  className="relative w-9 h-9 rounded-xl bg-sky-400/18 border border-sky-400/40 flex items-center justify-center text-sky-200 cursor-pointer"
+                  className="relative w-9 h-9 rounded-[12px] bg-[#4ADE80]/16 border border-[#4ADE80]/45 flex items-center justify-center text-[#ECFDF5] cursor-pointer"
                 >
-                  <ShoppingBag className="w-4 h-4" aria-hidden="true" />
-                  <span className="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-emerald-400 text-slate-950 text-[10px] font-bold mono-num flex items-center justify-center">
+                  <ShoppingBag className="w-4 h-4 text-[#4ADE80]" aria-hidden="true" />
+                  <span className="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-[#4ADE80] text-[#052014] text-[10px] font-bold mono-num flex items-center justify-center">
                     {cartCount}
                   </span>
                 </motion.button>
@@ -308,7 +284,7 @@ export function App() {
         </header>
 
         {/* Active Tab Viewport */}
-        <main className="flex-1 px-4 pt-4">
+        <main className="flex-1 px-4 pt-3">
           <AnimatePresence mode="wait">
             {activeTab === 'builder' && (
               <motion.div
@@ -361,9 +337,9 @@ export function App() {
           </AnimatePresence>
         </main>
 
-        {/* Subtle bottom scrim so floating bar & nav never clash with scrolling cards */}
+        {/* Subtle bottom scrim so floating bar & nav stay crisp over scrolling cards */}
         <div
-          className="pointer-events-none fixed left-1/2 -translate-x-1/2 bottom-0 w-full max-w-[430px] h-44 bg-gradient-to-t from-[#090C12] via-[#090C12]/85 to-transparent z-20"
+          className="pointer-events-none fixed left-1/2 -translate-x-1/2 bottom-0 w-full max-w-[430px] h-44 bg-gradient-to-t from-[#06100C] via-[#06100C]/85 to-transparent z-20"
           aria-hidden="true"
         />
 
@@ -383,15 +359,15 @@ export function App() {
                     <AnimatedNumber
                       value={builderEstimate.totalPrice}
                       formatter={formatRubles}
-                      className="text-[17px] font-bold mono-num text-slate-50 leading-none whitespace-nowrap"
+                      className="text-[17px] font-bold mono-num text-[#ECFDF5] leading-none whitespace-nowrap"
                     />
                   </div>
-                  <div className="text-[11px] text-slate-400 mono-num mt-1 whitespace-nowrap">
+                  <div className="text-[11px] text-[#78B898] mono-num mt-1 whitespace-nowrap">
                     срок:{' '}
                     <AnimatedNumber
                       value={builderEstimate.totalDays}
                       formatter={formatDays}
-                      className="text-emerald-300 font-semibold"
+                      className="text-[#4ADE80] font-semibold"
                     />
                   </div>
                 </div>
@@ -400,7 +376,7 @@ export function App() {
                   type="button"
                   whileTap={{ scale: 0.97 }}
                   onClick={handleSubmitCalculation}
-                  className="primary-cta rounded-2xl px-3.5 py-3 flex items-center gap-1.5 text-[12.5px] font-bold text-slate-950 shrink-0 whitespace-nowrap cursor-pointer"
+                  className="primary-cta rounded-[16px] px-3.5 py-3 flex items-center gap-1.5 text-[12.5px] font-bold shrink-0 whitespace-nowrap cursor-pointer"
                 >
                   <Send className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                   <span>Отправить расчёт в бот</span>
@@ -410,7 +386,7 @@ export function App() {
           )}
         </AnimatePresence>
 
-        {/* Bottom Glass Navigation Bar */}
+        {/* Bottom Organic Glass Navigation Dock */}
         <nav
           aria-label="Основная навигация"
           className="fixed left-1/2 -translate-x-1/2 bottom-0 w-full max-w-[430px] px-4 safe-bottom pt-2 z-40 pointer-events-none"
@@ -429,14 +405,16 @@ export function App() {
                   {active && (
                     <motion.div
                       layoutId="bottom-nav-pill"
-                      transition={{ type: 'spring', stiffness: 460, damping: 34 }}
-                      className="absolute inset-0 rounded-[18px] bg-gradient-to-b from-sky-400/22 to-emerald-400/12 border border-sky-400/35"
+                      transition={{ type: 'spring', stiffness: 360, damping: 28 }}
+                      className="absolute inset-0 rounded-[18px] bg-gradient-to-b from-[#4ADE80]/22 to-[#22C55E]/10 border border-[#4ADE80]/45 shadow-[0_0_20px_rgba(74,222,128,0.16)]"
                     />
                   )}
 
                   <span
                     className={`relative z-10 flex items-center justify-center ${
-                      active ? 'text-sky-300' : 'text-slate-400'
+                      active
+                        ? 'text-[#4ADE80] drop-shadow-[0_0_8px_rgba(74,222,128,0.45)]'
+                        : 'text-[#78B898]'
                     }`}
                   >
                     {tab.id === 'builder' && <SlidersHorizontal className="w-4 h-4" aria-hidden="true" />}
@@ -444,7 +422,7 @@ export function App() {
                       <span className="relative">
                         <Store className="w-4 h-4" aria-hidden="true" />
                         {cartCount > 0 && (
-                          <span className="absolute -top-1.5 -right-2.5 min-w-[15px] h-[15px] px-1 rounded-full bg-emerald-400 text-slate-950 text-[9.5px] font-bold mono-num flex items-center justify-center">
+                          <span className="absolute -top-1.5 -right-2.5 min-w-[15px] h-[15px] px-1 rounded-full bg-[#4ADE80] text-[#052014] text-[9.5px] font-bold mono-num flex items-center justify-center">
                             {cartCount}
                           </span>
                         )}
@@ -455,7 +433,7 @@ export function App() {
 
                   <span
                     className={`relative z-10 text-[11px] font-semibold leading-none ${
-                      active ? 'text-slate-50' : 'text-slate-400'
+                      active ? 'text-[#ECFDF5]' : 'text-[#78B898]'
                     }`}
                   >
                     {tab.label}

@@ -36,26 +36,30 @@ export function CatalogTab({ cart, onUpdateQty, onOpenCart }: CatalogTabProps) {
 
   return (
     <div className="space-y-5 pb-40">
-      {/* Header banner */}
+      {/* Header Bento Banner */}
       <motion.section
-        initial={{ opacity: 0, filter: 'blur(8px)', y: 12 }}
-        animate={{ opacity: 1, filter: 'blur(0px)', y: 0 }}
-        transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
-        className="glass-card rounded-3xl p-5"
+        initial={{ opacity: 0, filter: 'blur(8px)', y: 14, scale: 0.985 }}
+        animate={{ opacity: 1, filter: 'blur(0px)', y: 0, scale: 1 }}
+        transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
+        className="glass-card rounded-[26px] p-5 overflow-hidden"
       >
-        <div className="inline-flex items-center gap-2 rounded-full border border-emerald-400/25 bg-emerald-400/10 px-3 py-1 text-[11px] font-semibold tracking-wide text-emerald-300 mb-2.5">
-          <Store className="w-3.5 h-3.5" aria-hidden="true" />
+        <div
+          className="pointer-events-none absolute -top-12 -right-12 w-40 h-40 rounded-full bg-[#4ADE80]/14 blur-3xl"
+          aria-hidden="true"
+        />
+        <div className="inline-flex items-center gap-2 rounded-full border border-[#4ADE80]/30 bg-[#4ADE80]/12 px-3 py-1 hud-label text-[#86EFAC] mb-2.5">
+          <Store className="w-3.5 h-3.5 text-[#4ADE80]" aria-hidden="true" />
           <span>Пример магазина в Telegram</span>
         </div>
-        <h1 className="text-[21px] leading-tight font-bold tracking-tight text-slate-50">
+        <h1 className="text-[19px] leading-[1.2] font-semibold tracking-[-0.025em] text-[#ECFDF5]">
           Демо-витрина и корзина
         </h1>
-        <p className="mt-1.5 text-[13.5px] leading-relaxed text-slate-400">
+        <p className="mt-2 text-[13.5px] leading-relaxed text-[#B7E4CE]">
           Попробуйте фильтры, добавьте пару позиций и откройте корзину. Такой же удобный каталог можно собрать под ваши товары или услуги.
         </p>
       </motion.section>
 
-      {/* Category filter rail with sliding pill */}
+      {/* Category filter rail with sliding emerald pill */}
       <div
         className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1 px-0.5"
         role="tablist"
@@ -73,16 +77,16 @@ export function CatalogTab({ cart, onUpdateQty, onOpenCart }: CatalogTabProps) {
                 hapticSelection();
                 setActiveCategory(category);
               }}
-              className="relative shrink-0 rounded-full px-4 py-2 text-[13px] font-semibold cursor-pointer transition-colors"
+              className="relative shrink-0 rounded-full px-4 py-2 text-[12.5px] font-semibold cursor-pointer transition-colors"
             >
               {active && (
                 <motion.div
                   layoutId="catalog-category-pill"
-                  transition={{ type: 'spring', stiffness: 450, damping: 32 }}
-                  className="absolute inset-0 rounded-full bg-sky-400/20 border border-sky-400/45"
+                  transition={{ type: 'spring', stiffness: 380, damping: 28 }}
+                  className="absolute inset-0 rounded-full bg-[#4ADE80]/20 border border-[#4ADE80]/50 shadow-[0_0_18px_rgba(74,222,128,0.16)]"
                 />
               )}
-              <span className={`relative z-10 ${active ? 'text-sky-200' : 'text-slate-400'}`}>
+              <span className={`relative z-10 ${active ? 'text-[#ECFDF5]' : 'text-[#78B898]'}`}>
                 {category}
               </span>
             </button>
@@ -90,7 +94,7 @@ export function CatalogTab({ cart, onUpdateQty, onOpenCart }: CatalogTabProps) {
         })}
       </div>
 
-      {/* Product Cards */}
+      {/* Product Bento Cards */}
       <div className="grid grid-cols-1 gap-3.5">
         {filteredItems.map((item, idx) => {
           const qty = cart[item.id] ?? 0;
@@ -98,39 +102,42 @@ export function CatalogTab({ cart, onUpdateQty, onOpenCart }: CatalogTabProps) {
             <motion.article
               key={item.id}
               layout
-              initial={{ opacity: 0, filter: 'blur(8px)', y: 14 }}
-              animate={{ opacity: 1, filter: 'blur(0px)', y: 0 }}
+              initial={{ opacity: 0, filter: 'blur(8px)', y: 16, scale: 0.985 }}
+              animate={{ opacity: 1, filter: 'blur(0px)', y: 0, scale: 1 }}
               transition={{
                 delay: idx * 0.045,
-                duration: 0.34,
+                duration: 0.36,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="glass-card rounded-3xl p-3.5 flex flex-col gap-3"
+              className="glass-card rounded-[24px] p-3.5 flex flex-col gap-3 overflow-hidden"
             >
-              <div className="relative rounded-2xl overflow-hidden border border-white/8 bg-slate-950/60">
+              <span className="ds-card-sweep-bar" aria-hidden="true" />
+              <div className="relative rounded-[16px] overflow-hidden border border-[#86EFAC]/16 bg-[#050D0A]">
                 <VectorArtwork variant={item.artwork} className="w-full aspect-[280/132] block" />
-                <span className="absolute top-2.5 left-2.5 rounded-full bg-slate-950/80 backdrop-blur-md border border-white/12 px-2.5 py-1 text-[11px] font-semibold text-sky-300">
+                <span className="absolute top-2.5 left-2.5 rounded-full bg-[#06100C]/85 backdrop-blur-md border border-[#4ADE80]/30 px-2.5 py-1 text-[10.5px] font-semibold text-[#86EFAC]">
                   {item.badge}
                 </span>
-                <span className="absolute top-2.5 right-2.5 inline-flex items-center gap-1 rounded-full bg-slate-950/80 backdrop-blur-md border border-white/10 px-2.5 py-1 text-[11px] font-medium text-slate-300 mono-num">
-                  <Clock className="w-3 h-3 text-emerald-400" aria-hidden="true" />
+                <span className="absolute top-2.5 right-2.5 inline-flex items-center gap-1 rounded-full bg-[#06100C]/85 backdrop-blur-md border border-[#86EFAC]/16 px-2.5 py-1 text-[10.5px] font-medium text-[#B7E4CE] mono-num">
+                  <Clock className="w-3 h-3 text-[#4ADE80]" aria-hidden="true" />
                   {formatDays(item.deliveryDays)}
                 </span>
               </div>
 
               <div className="px-1">
-                <h2 className="text-[15.5px] font-bold text-slate-100 leading-snug">
+                <h2 className="text-[14.5px] font-semibold text-[#ECFDF5] leading-snug">
                   {item.title}
                 </h2>
-                <p className="mt-1 text-[12.5px] leading-relaxed text-slate-400">
+                <p className="mt-1.5 text-[12.5px] leading-relaxed text-[#78B898]">
                   {item.description}
                 </p>
               </div>
 
               <div className="flex items-center justify-between gap-3 pt-1 px-1">
                 <div>
-                  <span className="block text-[11px] text-slate-500">Ориентир</span>
-                  <span className="text-[17px] font-bold mono-num text-slate-50">
+                  <span className="block text-[10.5px] uppercase tracking-wider font-mono text-[#78B898]">
+                    Ориентир
+                  </span>
+                  <span className="text-[17px] font-bold mono-num text-[#ECFDF5]">
                     {formatRubles(item.price)}
                   </span>
                 </div>
@@ -143,13 +150,13 @@ export function CatalogTab({ cart, onUpdateQty, onOpenCart }: CatalogTabProps) {
                       hapticImpact('medium');
                       onUpdateQty(item.id, 1);
                     }}
-                    className="inline-flex items-center gap-2 rounded-xl bg-sky-400/18 border border-sky-400/40 px-4 py-2.5 text-[13px] font-semibold text-sky-200 cursor-pointer hover:bg-sky-400/25 transition-colors"
+                    className="inline-flex items-center gap-2 rounded-[14px] bg-[#4ADE80]/16 border border-[#4ADE80]/45 px-4 py-2.5 text-[13px] font-semibold text-[#ECFDF5] cursor-pointer hover:bg-[#4ADE80]/24 transition-colors"
                   >
-                    <Plus className="w-4 h-4" aria-hidden="true" />
+                    <Plus className="w-4 h-4 text-[#4ADE80]" aria-hidden="true" />
                     <span>В корзину</span>
                   </motion.button>
                 ) : (
-                  <div className="inline-flex items-center gap-1 rounded-xl bg-emerald-400/15 border border-emerald-400/40 p-1">
+                  <div className="inline-flex items-center gap-1 rounded-[14px] bg-[#4ADE80]/16 border border-[#4ADE80]/50 p-1">
                     <motion.button
                       type="button"
                       whileTap={{ scale: 0.9 }}
@@ -158,11 +165,11 @@ export function CatalogTab({ cart, onUpdateQty, onOpenCart }: CatalogTabProps) {
                         hapticImpact('light');
                         onUpdateQty(item.id, -1);
                       }}
-                      className="w-9 h-9 rounded-lg flex items-center justify-center text-emerald-200 hover:bg-emerald-400/20 cursor-pointer"
+                      className="w-9 h-9 rounded-[10px] flex items-center justify-center text-[#86EFAC] hover:bg-[#4ADE80]/20 cursor-pointer"
                     >
                       <Minus className="w-4 h-4" aria-hidden="true" />
                     </motion.button>
-                    <span className="min-w-7 text-center text-[14px] font-bold mono-num text-white">
+                    <span className="min-w-7 text-center text-[14px] font-bold mono-num text-[#ECFDF5]">
                       {qty}
                     </span>
                     <motion.button
@@ -173,7 +180,7 @@ export function CatalogTab({ cart, onUpdateQty, onOpenCart }: CatalogTabProps) {
                         hapticImpact('light');
                         onUpdateQty(item.id, 1);
                       }}
-                      className="w-9 h-9 rounded-lg flex items-center justify-center text-emerald-200 hover:bg-emerald-400/20 cursor-pointer"
+                      className="w-9 h-9 rounded-[10px] flex items-center justify-center text-[#86EFAC] hover:bg-[#4ADE80]/20 cursor-pointer"
                     >
                       <Plus className="w-4 h-4" aria-hidden="true" />
                     </motion.button>
@@ -199,10 +206,10 @@ export function CatalogTab({ cart, onUpdateQty, onOpenCart }: CatalogTabProps) {
               hapticImpact('medium');
               onOpenCart();
             }}
-            className="w-full primary-cta rounded-2xl px-4 py-3.5 flex items-center justify-between text-slate-950 font-bold cursor-pointer"
+            className="w-full primary-cta rounded-[20px] px-4 py-3.5 flex items-center justify-between font-bold cursor-pointer"
           >
             <span className="inline-flex items-center gap-2.5 text-[14px]">
-              <span className="w-7 h-7 rounded-lg bg-slate-950/15 flex items-center justify-center mono-num text-[13px]">
+              <span className="w-7 h-7 rounded-[10px] bg-[#052014]/15 flex items-center justify-center mono-num text-[13px]">
                 {totalCount}
               </span>
               <span className="inline-flex items-center gap-1.5">
