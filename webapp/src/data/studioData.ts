@@ -62,7 +62,7 @@ export interface PortfolioProject {
 
 export const STUDIO_LINKS = {
   kwork: 'https://kwork.ru/user/yabl1ch',
-  portfolioSite: 'https://yabl1ch.github.io/Yabl1ch/',
+  portfolioSite: 'https://yabl1ch.github.io/studio/',
   telegramChannel: 'https://t.me/yabl1ch_works',
   telegramDirectHandle: 'Yabl1ch',
 } as const;

@@ -179,7 +179,7 @@ export function PortfolioTab() {
             <span className="w-8 h-8 rounded-[10px] bg-[#4ADE80]/14 border border-[#4ADE80]/35 flex items-center justify-center text-[#4ADE80] shrink-0">
               <LayoutGrid className="w-4 h-4" aria-hidden="true" />
             </span>
-            <span>Сайт-визитка Yabl1ch</span>
+            <span>Сайт-визитка Yabl1ch Studio</span>
           </span>
           <ExternalLink className="w-4 h-4 text-[#78B898]" aria-hidden="true" />
         </motion.button>

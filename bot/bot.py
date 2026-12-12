@@ -30,7 +30,7 @@ from dotenv import load_dotenv
 DEFAULT_WEBAPP_URL = "https://yabl1ch.github.io/tg-miniapp-demo/"
 KWORK_PROFILE_URL = "https://kwork.ru/user/yabl1ch"
 CHANNEL_URL = "https://t.me/yabl1ch_works"
-PORTFOLIO_URL = "https://yabl1ch.github.io/Yabl1ch/"
+PORTFOLIO_URL = "https://yabl1ch.github.io/studio/"
 DIRECT_TELEGRAM_URL = "https://t.me/Yabl1ch"
 
 KWORK_URL_BY_PROJECT_ID: dict[str, str] = {
