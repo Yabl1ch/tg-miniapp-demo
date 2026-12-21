@@ -275,6 +275,16 @@ export const AVATAR_IMAGE = './images/avatar.webp';
 
 export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
   {
+    id: 'demo-kryazh-workshop',
+    title: 'Кряж — столярная мастерская',
+    category: 'Многостраничный сайт',
+    summary:
+      '15-страничный сайт мебельной мастерской на чистом HTML, CSS и JS без конструкторов: прайс с артикулами, живой калькулятор стоимости стола по породам дерева и плавная адаптивная вёрстка.',
+    highlights: ['15 страниц', 'Калькулятор цены', 'Чистый HTML/CSS/JS'],
+    image: './images/demo-kryazh-workshop.webp',
+    demoUrl: 'https://yabl1ch.github.io/demo-kryazh-workshop/',
+  },
+  {
     id: 'glyph-master',
     title: 'Glyph Master',
     category: 'Веб-инструмент',
