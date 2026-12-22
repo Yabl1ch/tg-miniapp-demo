@@ -285,6 +285,26 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     demoUrl: 'https://yabl1ch.github.io/demo-kryazh-workshop/',
   },
   {
+    id: 'demo-valday-tehnika',
+    title: 'Валдай Техника — каталог спецтехники',
+    category: 'B2B-каталог и аренда',
+    summary:
+      '6-страничный B2B-каталог продажи и аренды мини-спецтехники на чистом HTML, CSS и JS: живые фильтры каталога, карточка модели с подбором навесного оборудования, корзина-смета и расчёт аренды.',
+    highlights: ['6 страниц', 'Фильтры и смета', 'Калькулятор аренды'],
+    image: './images/demo-valday-tehnika.webp',
+    demoUrl: 'https://yabl1ch.github.io/demo-valday-tehnika/',
+  },
+  {
+    id: 'demo-veresk-clinic',
+    title: 'Вереск — стоматологическая клиника',
+    category: 'Многостраничный сайт',
+    summary:
+      '6-страничный светлый редакционный сайт частной стоматологии: интерактивный прайс с поиском и сбором сметы визита, фильтр врачей, клинические разборы и калькулятор плана лечения.',
+    highlights: ['6 страниц', 'Прайс и смета', 'Запись к врачам'],
+    image: './images/demo-veresk-clinic.webp',
+    demoUrl: 'https://yabl1ch.github.io/demo-veresk-clinic/',
+  },
+  {
     id: 'glyph-master',
     title: 'Glyph Master',
     category: 'Веб-инструмент',
